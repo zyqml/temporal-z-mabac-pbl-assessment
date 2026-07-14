@@ -46,7 +46,43 @@ def style_sheet(ws, fill: str = "1F4E79") -> None:
 
 
 def read_first_sheet(path: Path) -> pd.DataFrame:
-    return pd.read_excel(path, sheet_name=pd.ExcelFile(path).sheet_names[0])
+    return normalize_input_columns(pd.read_excel(path, sheet_name=pd.ExcelFile(path).sheet_names[0]))
+
+
+DISPLAY_TO_INTERNAL_COLUMNS = {
+    "Student ID": "Student_ID",
+    "Group ID": "Group_ID",
+    "Target ID": "Target_ID",
+    "Target Type": "Target_Type",
+    "Evaluator ID": "Evaluator_ID",
+    "Evaluator Type": "Evaluator_Type",
+    "Criterion ID": "Criterion_ID",
+    "Restriction A": "Restriction_A",
+    "Reliability B": "Reliability_B",
+    "Raw Text Comments": "Raw_Text_Comments",
+    "Official Rank": "Official_Rank",
+    "Official Course Score 100": "Official_Course_Score_100",
+    "Official Grade Band": "Official_Grade_Band",
+    "Reference Rank": "Reference_Rank",
+    "Reference Final Score": "Reference_Final_Score",
+    "Reference Grade Band": "Reference_Grade_Band",
+    "Record ID": "Record_ID",
+    "Target type": "Target_type",
+    "Evaluator type": "Evaluator_type",
+    "Used In Current Model": "Used_in_current_model",
+    "LLM A": "LLM_A",
+    "LLM B": "LLM_B",
+    "Human A": "Human_A",
+    "Human B": "Human_B",
+    "LLM Z Score": "LLM_Z_score",
+    "Human Z Score": "Human_Z_score",
+    "LLM Adjusted Score": "LLM_Adjusted_score",
+    "Human Adjusted Score": "Human_Adjusted_score",
+}
+
+
+def normalize_input_columns(frame: pd.DataFrame) -> pd.DataFrame:
+    return frame.rename(columns={column: DISPLAY_TO_INTERNAL_COLUMNS.get(str(column), column) for column in frame.columns})
 
 
 def reference_criteria_frame() -> pd.DataFrame:
@@ -56,7 +92,10 @@ def reference_criteria_frame() -> pd.DataFrame:
         except Exception:
             continue
         if "Criteria_Weights" in xl.sheet_names:
-            return pd.read_excel(path, sheet_name="Criteria_Weights")
+            return normalize_input_columns(pd.read_excel(path, sheet_name="Criteria_Weights"))
+    main_dataset = RAW_DATA / "anonymized_assessment_stream.xlsx"
+    if main_dataset.exists() and "Criteria_Weights" in pd.ExcelFile(main_dataset).sheet_names:
+        return normalize_input_columns(pd.read_excel(main_dataset, sheet_name="Criteria_Weights"))
     raise FileNotFoundError("No Criteria_Weights sheet found in existing semester outputs.")
 
 

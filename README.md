@@ -2,7 +2,9 @@
 
 This repository contains the public reproducibility code for a temporal Z-number MABAC decision-support workflow for process-oriented project-based learning assessment. The code runs on anonymized assessment-stream workbooks and produces final rankings, robustness checks, method-comparison tables, validation summaries, and manuscript figures.
 
-Private grade-generation inputs are not part of this repository. Place only anonymized, shareable files in `data/`.
+GitHub repository: [zyqml/temporal-z-mabac-pbl-assessment](https://github.com/zyqml/temporal-z-mabac-pbl-assessment)
+
+Private grade-generation inputs are not part of this repository. The `data/` folder contains only anonymized, shareable reproducibility inputs.
 
 ## Repository structure
 
@@ -27,9 +29,9 @@ Private grade-generation inputs are not part of this repository. Place only anon
 ??? requirements.txt
 ```
 
-## Input files
+## Included input files
 
-The main pipeline expects an anonymized workbook at:
+The main pipeline uses the included anonymized workbook:
 
 ```text
 data/anonymized_assessment_stream.xlsx
@@ -41,15 +43,16 @@ The workbook must contain these sheets:
 - `Assessment_Stream`
 - `Student_Group_Map`
 
-For optional external validation, place these files in `data/`:
+For external validation, the following included files are used:
 
 - `real_course_results_S1.xlsx`, `real_course_results_S2.xlsx`, `real_course_results_S3.xlsx`
 - `real_assessment_stream_S1.xlsx`, `real_assessment_stream_S2.xlsx`, `real_assessment_stream_S3.xlsx`
 - `real_human_labels_S1.xlsx`, `real_human_labels_S2.xlsx`, `real_human_labels_S3.xlsx`
+- `data_inventory.xlsx`
 
 The package also supports optional single-case validation files named `real_course_results.xlsx` and `real_human_labels.xlsx`.
 
-Expected official-result columns include `Official_Rank`, `Student_ID`, `Group_ID`, `Official_Course_Score_100`, and `Official_Grade_Band`. Expected human-label columns include `LLM_A`, `LLM_B`, `Human_A`, `Human_B`, `LLM_Z_score`, `Human_Z_score`, `LLM_Adjusted_score`, and `Human_Adjusted_score`.
+Input workbooks use English display headers with spaces, for example `Student ID`, `Group ID`, `Official Rank`, `Official Course Score 100`, and `Official Grade Band`. Human-label workbooks use headers such as `LLM A`, `LLM B`, `Human A`, `Human B`, `LLM Z Score`, `Human Z Score`, `LLM Adjusted Score`, and `Human Adjusted Score`. The scripts normalize these display headers internally during execution.
 
 ## Installation
 

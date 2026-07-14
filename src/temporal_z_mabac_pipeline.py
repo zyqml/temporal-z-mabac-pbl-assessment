@@ -161,7 +161,49 @@ def read_dataset(path: Path) -> Dataset:
     criteria = pd.read_excel(path, sheet_name="Criteria_Weights")
     stream = pd.read_excel(path, sheet_name="Assessment_Stream")
     students = pd.read_excel(path, sheet_name="Student_Group_Map")
+    criteria = normalize_input_columns(criteria)
+    stream = normalize_input_columns(stream)
+    students = normalize_input_columns(students)
     return Dataset(criteria=criteria, stream=stream, students=students)
+
+
+DISPLAY_TO_INTERNAL_COLUMNS = {
+    "Student ID": "Student_ID",
+    "Anonymized Label": "Anonymized_Label",
+    "Group ID": "Group_ID",
+    "Public Cohort Code": "Public_Cohort_Code",
+    "Public Index": "Public_Index",
+    "Target ID": "Target_ID",
+    "Target Type": "Target_Type",
+    "Evaluator ID": "Evaluator_ID",
+    "Evaluator Type": "Evaluator_Type",
+    "Criterion ID": "Criterion_ID",
+    "Restriction A": "Restriction_A",
+    "Reliability B": "Reliability_B",
+    "Raw Text Comments": "Raw_Text_Comments",
+    "Official Rank": "Official_Rank",
+    "Official Course Score 100": "Official_Course_Score_100",
+    "Official Grade Band": "Official_Grade_Band",
+    "Reference Rank": "Reference_Rank",
+    "Reference Final Score": "Reference_Final_Score",
+    "Reference Grade Band": "Reference_Grade_Band",
+    "Record ID": "Record_ID",
+    "Target type": "Target_type",
+    "Evaluator type": "Evaluator_type",
+    "Used In Current Model": "Used_in_current_model",
+    "LLM A": "LLM_A",
+    "LLM B": "LLM_B",
+    "Human A": "Human_A",
+    "Human B": "Human_B",
+    "LLM Z Score": "LLM_Z_score",
+    "Human Z Score": "Human_Z_score",
+    "LLM Adjusted Score": "LLM_Adjusted_score",
+    "Human Adjusted Score": "Human_Adjusted_score",
+}
+
+
+def normalize_input_columns(frame: pd.DataFrame) -> pd.DataFrame:
+    return frame.rename(columns={column: DISPLAY_TO_INTERNAL_COLUMNS.get(str(column), column) for column in frame.columns})
 
 
 # =============================================================================
